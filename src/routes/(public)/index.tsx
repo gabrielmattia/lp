@@ -1,12 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BarChart3, Menu, Shield, Star, Zap } from "lucide-react";
 import { Button } from "#/components/ui/button";
-import {
-	Card,
-	CardContent,
-	CardHeader,
-	CardTitle,
-} from "#/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "#/components/ui/card";
 
 export const Route = createFileRoute("/(public)/")({
 	component: RouteComponent,
@@ -14,7 +9,7 @@ export const Route = createFileRoute("/(public)/")({
 
 function RouteComponent() {
 	return (
-		<div
+		<body
 			className="min-h-screen"
 			style={{ backgroundColor: "var(--bg-base)", color: "var(--sea-ink)" }}
 		>
@@ -155,7 +150,10 @@ function RouteComponent() {
 								<CardTitle className="text-lg">{feat.title}</CardTitle>
 							</CardHeader>
 							<CardContent>
-								<p className="text-sm leading-relaxed" style={{ color: "var(--sea-ink-soft)" }}>
+								<p
+									className="text-sm leading-relaxed"
+									style={{ color: "var(--sea-ink-soft)" }}
+								>
 									{feat.body}
 								</p>
 							</CardContent>
@@ -186,50 +184,50 @@ function RouteComponent() {
 							},
 						].map((t) => (
 							<Card key={t.name}>
-							<CardContent className="pt-6">
-								<div className="flex items-center gap-1 mb-5">
-									{[0, 1, 2, 3, 4].map((j) => (
-										<Star
-											key={j}
-											size={14}
-											fill="currentColor"
-											style={{ color: "var(--kicker)" }}
-										/>
-									))}
-								</div>
-								<p
-									className="text-sm leading-relaxed mb-6 italic"
-									style={{ color: "var(--sea-ink-soft)" }}
-								>
-									{t.body}
-								</p>
-								<div className="flex items-center gap-3">
-									<div
-										className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold"
-										style={{
-											backgroundColor: "var(--lagoon)",
-											color: "var(--foam)",
-										}}
+								<CardContent className="pt-6">
+									<div className="flex items-center gap-1 mb-5">
+										{[0, 1, 2, 3, 4].map((j) => (
+											<Star
+												key={j}
+												size={14}
+												fill="currentColor"
+												style={{ color: "var(--kicker)" }}
+											/>
+										))}
+									</div>
+									<p
+										className="text-sm leading-relaxed mb-6 italic"
+										style={{ color: "var(--sea-ink-soft)" }}
 									>
-										{t.name.charAt(0)}
-									</div>
-									<div>
-										<p
-											className="text-sm font-semibold"
-											style={{ color: "var(--sea-ink)" }}
+										{t.body}
+									</p>
+									<div className="flex items-center gap-3">
+										<div
+											className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold"
+											style={{
+												backgroundColor: "var(--lagoon)",
+												color: "var(--foam)",
+											}}
 										>
-											{t.name}
-										</p>
-										<p
-											className="text-xs"
-											style={{ color: "var(--sea-ink-soft)" }}
-										>
-											{t.role}
-										</p>
+											{t.name.charAt(0)}
+										</div>
+										<div>
+											<p
+												className="text-sm font-semibold"
+												style={{ color: "var(--sea-ink)" }}
+											>
+												{t.name}
+											</p>
+											<p
+												className="text-xs"
+												style={{ color: "var(--sea-ink-soft)" }}
+											>
+												{t.role}
+											</p>
+										</div>
 									</div>
-								</div>
-							</CardContent>
-						</Card>
+								</CardContent>
+							</Card>
 						))}
 					</div>
 				</div>
@@ -288,6 +286,6 @@ function RouteComponent() {
 					</p>
 				</div>
 			</footer>
-		</div>
+		</body>
 	);
 }
